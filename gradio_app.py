@@ -8,7 +8,9 @@ import gradio as gr
 
 from brain_of_the_doctor import encode_image, analyze_image_with_query
 from voice_of_the_patient import record_audio, transcribe_with_groq
-from voice_of_the_doctor import text_to_speech_with_gtts, text_to_speech_with_elevenlabs
+# from voice_of_the_doctor import text_to_speech_with_gtts, text_to_speech_with_elevenlabs
+from voice_of_the_doctor import text_to_speech_with_gtts
+
 
 #load_dotenv()
 
@@ -32,7 +34,9 @@ def process_inputs(audio_filepath, image_filepath):
     else:
         doctor_response = "No image provided for me to analyze"
 
-    voice_of_doctor = text_to_speech_with_elevenlabs(input_text=doctor_response, output_filepath="final.mp3") 
+    # voice_of_doctor = text_to_speech_with_elevenlabs(input_text=doctor_response, output_filepath="final.mp3") 
+    voice_of_doctor = text_to_speech_with_gtts(input_text=doctor_response, output_filepath="final.mp3") 
+
 
     return speech_to_text_output, doctor_response, voice_of_doctor
 
