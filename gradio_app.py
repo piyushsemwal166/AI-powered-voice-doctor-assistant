@@ -545,6 +545,11 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                 )
 
 
-        demo.launch(debug=False, css=custom_css)
+def run_local():
+    demo.launch(debug=False, css=custom_css)
+
+
+if __name__ == "__main__":
+    run_local()
 
 #http://127.0.0.1:7860
