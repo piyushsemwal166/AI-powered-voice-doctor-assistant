@@ -102,15 +102,18 @@ import subprocess
 import platform
 
 
-def text_to_speech_with_gtts(input_text, output_filepath):
+def text_to_speech_with_gtts(input_text, output_filepath, play_audio=False):
     tts = gTTS(text=input_text, lang="en", slow=False)
     tts.save(output_filepath)
 
-    try:
-        subprocess.run(
-            ["ffplay", "-nodisp", "-autoexit", output_filepath],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-    except Exception as e:
-        print("Audio playback error:", e)
+    if play_audio:
+        try:
+            subprocess.run(
+                ["ffplay", "-nodisp", "-autoexit", output_filepath],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL
+            )
+        except Exception as e:
+            print("Audio playback error:", e)
+
+    return output_filepath

@@ -13,6 +13,7 @@ This guide provides step-by-step instructions to set up your project environment
    - [Using pip and venv](#using-pip-and-venv)
    - [Using Conda](#using-conda)
 3. [Running the application](#project-phases-and-python-commands)
+4. [Setting API Keys](#setting-api-keys)
 
 ## Installing FFmpeg and PortAudio
 
@@ -129,6 +130,28 @@ conda activate myenv
 pip install -r requirements.txt
 ```
 
+---
+
+## Setting API Keys
+
+This project requires a valid Groq API key.
+
+Create a `.env` file in the project root with:
+
+```
+GROQ_API_KEY=your_real_groq_api_key_here
+```
+
+Optional (only if using ElevenLabs TTS):
+
+```
+ELEVEN_API_KEY=your_elevenlabs_key_here
+```
+
+Important:
+- If you copied an old or revoked key, Groq returns `401 Unauthorized` with `invalid_api_key`.
+- After changing keys, restart the app.
+
 
 # Project Phases and Python Commands
 
@@ -150,5 +173,11 @@ python voice_of_the_doctor.py
 ## Phase 4: Setup Gradio UI
 ```
 python gradio_app.py
+```
+
+If `python` points to the Windows Store alias or a different interpreter, run with the project venv explicitly:
+
+```
+venv\Scripts\python.exe gradio_app.py
 ```
 
