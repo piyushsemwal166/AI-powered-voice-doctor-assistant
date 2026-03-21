@@ -8,9 +8,6 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 import logging
-import speech_recognition as sr
-from pydub import AudioSegment
-from io import BytesIO
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -23,6 +20,10 @@ def record_audio(file_path, timeout=20, phrase_time_limit=None):
     timeout (int): Maximum time to wait for a phrase to start (in seconds).
     phrase_time_lfimit (int): Maximum time for the phrase to be recorded (in seconds).
     """
+    import speech_recognition as sr
+    from io import BytesIO
+    from pydub import AudioSegment
+
     recognizer = sr.Recognizer()
     
     try:
@@ -73,8 +74,5 @@ def transcribe_with_groq(GROQ_API_KEY, audio_filepath, stt_model="whisper-large-
             file=audio_file,
             language="en"
         )
-
-    return transcription.text
-
 
     return transcription.text
