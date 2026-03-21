@@ -1,9 +1,11 @@
 # if you dont use pipenv uncomment the following:
-# from dotenv import load_dotenv
-# load_dotenv()
+from dotenv import load_dotenv
 
 #Step1: Setup GROQ API key
 import os
+from pathlib import Path
+
+load_dotenv(dotenv_path=Path(__file__).with_name(".env"), override=True)
 
 GROQ_API_KEY=os.environ.get("GROQ_API_KEY")
 
@@ -27,7 +29,8 @@ model="meta-llama/llama-4-scout-17b-16e-instruct"
 #model="llama-3.2-90b-vision-preview" #Deprecated
 
 def analyze_image_with_query(query, model, encoded_image):
-    client=Groq()  
+    api_key = os.environ.get("GROQ_API_KEY")
+    client=Groq(api_key=api_key)  
     messages=[
         {
             "role": "user",
