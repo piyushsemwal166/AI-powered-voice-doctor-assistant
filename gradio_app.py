@@ -120,21 +120,32 @@ def clear_outputs():
 
 
 custom_css = """
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
 :root {
-    --bg: #f6f3ec;
-    --ink: #11221f;
+    --bg: #f1f6fb;
+    --bg-deep: #e7eef8;
+    --ink: #17233d;
+    --muted: #4f5f79;
     --card: #ffffff;
-    --accent: #0f766e;
-    --accent-2: #f59e0b;
-    --line: #d9d3c7;
+    --accent: #2a78d3;
+    --accent-strong: #1d5dae;
+    --accent-2: #0f7a80;
+    --line: #d2ddeb;
+    --shadow-soft: 0 12px 30px rgba(27, 31, 44, 0.1);
+    --shadow-card: 0 18px 40px rgba(27, 31, 44, 0.14);
 }
 
 .gradio-container {
-    font-family: 'Gill Sans', 'Segoe UI', sans-serif;
+    font-family: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+    position: relative;
     background:
-        radial-gradient(circle at 10% 5%, rgba(245, 158, 11, 0.18), transparent 35%),
-        radial-gradient(circle at 90% 0%, rgba(15, 118, 110, 0.18), transparent 35%),
+        radial-gradient(circle at 8% 2%, rgba(42, 120, 211, 0.18), transparent 34%),
+        radial-gradient(circle at 94% 8%, rgba(15, 122, 128, 0.2), transparent 36%),
+        linear-gradient(160deg, var(--bg) 10%, var(--bg-deep) 100%),
         var(--bg);
+    min-height: 100vh;
+    scroll-behavior: smooth;
 }
 
 .hero h1,
@@ -146,117 +157,251 @@ custom_css = """
 .trust-card h2,
 .footer-card h3,
 .footer-card h4 {
-    font-family: 'Bookman Old Style', 'Palatino Linotype', serif;
-    letter-spacing: 0.2px;
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: 0.15px;
 }
 
 .app-shell {
-    max-width: 1150px;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 16px 18px 28px;
+    padding: 20px 18px 34px;
 }
 
 .nav-wrap {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 10px 16px;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(3px);
+    border: 1px solid rgba(210, 221, 235, 0.9);
+    border-radius: 16px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-soft);
+    animation: float-in 450ms ease-out;
+    position: sticky;
+    top: 10px;
+    z-index: 30;
 }
 
 .nav-links {
     display: flex;
     gap: 14px;
     align-items: center;
-    color: #35514c;
+    color: #4c4f60;
     font-size: 0.92rem;
 }
 
+.nav-links a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 500;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-strong);
+    transform: translateY(-1px);
+}
+
 .nav-chip {
-    border: 1px solid var(--line);
+    border: 1px solid rgba(42, 120, 211, 0.25);
     border-radius: 999px;
-    padding: 5px 12px;
-    background: #fff;
-    color: var(--ink);
+    padding: 6px 12px;
+    background: linear-gradient(180deg, #f4f9ff, #e7f0ff);
+    color: var(--accent-strong) !important;
+    font-weight: 600;
 }
 
 .brand {
     font-weight: 800;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.45px;
     color: var(--ink);
+    text-decoration: none;
 }
 
 .hero {
-    margin-top: 16px;
-    border-radius: 18px;
-    padding: 24px;
+    margin-top: 18px;
+    border-radius: 24px;
+    padding: 34px;
+    position: relative;
+    overflow: hidden;
     color: #fff;
-    background: linear-gradient(135deg, #134e4a, #0f766e 50%, #0b3d3a);
-    box-shadow: 0 10px 35px rgba(17, 34, 31, 0.24);
-    animation: rise 420ms ease-out;
+    background: linear-gradient(126deg, #1d2140, #325677 50%, #136f78 100%);
+    box-shadow: 0 22px 48px rgba(26, 31, 55, 0.34);
+    animation: float-in 540ms ease-out;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.hero::before {
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    top: -90px;
+}
+
+.hero::after {
+    width: 150px;
+    height: 150px;
+    left: -45px;
+    bottom: -58px;
 }
 
 .hero h1 {
     margin: 0;
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    line-height: 1.15;
+    font-size: clamp(2rem, 4.2vw, 2.95rem);
+    line-height: 1.12;
+    position: relative;
+    z-index: 1;
 }
 
 .hero p {
     margin: 12px 0 0;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
     max-width: 72ch;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-btn {
+    text-decoration: none;
+    color: #17233d;
+    background: #ffffff;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.hero-btn.secondary {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.hero-meta {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.kpi {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.kpi strong {
+    display: block;
+    font-size: 1.04rem;
+}
+
+.kpi span {
+    font-size: 0.82rem;
+    opacity: 0.92;
 }
 
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin: 14px 0 12px;
+    gap: 14px;
+    margin: 16px 0 14px;
 }
 
 .feature-card {
     border: 1px solid var(--line);
-    background: var(--card);
-    border-radius: 14px;
-    padding: 14px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    background: linear-gradient(180deg, #ffffff, #f8fbff);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow-soft);
+    transform: translateY(6px);
+    opacity: 0;
+    animation: rise 500ms ease-out forwards;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 80ms;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 150ms;
 }
 
 .feature-card h3 {
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.06rem;
     color: var(--ink);
 }
 
 .feature-card p {
     margin: 8px 0 0;
-    color: #324844;
+    color: #595d6d;
     font-size: 0.93rem;
 }
 
 .panel {
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 14px;
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
 }
 
 .panel h2 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     color: var(--ink);
-    font-size: 1.1rem;
+    font-size: 1.17rem;
+}
+
+.panel .gr-button {
+    border-radius: 12px !important;
+    font-weight: 600;
+    border: 1px solid #c8d9d2 !important;
+}
+
+.panel .gr-button-primary {
+    background: linear-gradient(140deg, var(--accent), var(--accent-strong)) !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    box-shadow: 0 9px 20px rgba(42, 120, 211, 0.34);
+}
+
+.panel .gr-button-primary:hover {
+    filter: brightness(1.05);
+}
+
+.panel textarea,
+.panel input,
+.panel .gr-textbox,
+.panel .gr-audio,
+.panel .gr-image {
+    border-radius: 12px !important;
 }
 
 .info-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 12px;
-    margin-top: 12px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
 }
 
 .about-card,
@@ -265,18 +410,18 @@ custom_css = """
 .trust-card,
 .footer-card {
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.92);
     padding: 16px;
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-soft);
 }
 
 .about-card h2,
 .timeline-card h2,
 .faq-card h2,
 .trust-card h2 {
-    margin: 0 0 8px;
-    font-size: 1.08rem;
+    margin: 0 0 10px;
+    font-size: 1.13rem;
     color: var(--ink);
 }
 
@@ -285,8 +430,8 @@ custom_css = """
 .faq-card p,
 .trust-card p {
     margin: 0;
-    color: #314742;
-    line-height: 1.5;
+    color: var(--muted);
+    line-height: 1.56;
 }
 
 .timeline-list {
@@ -296,27 +441,27 @@ custom_css = """
 }
 
 .timeline-item {
-    border-left: 3px solid var(--accent);
-    background: #f9f7f1;
-    padding: 8px 10px;
-    border-radius: 8px;
+    border-left: 3px solid var(--accent-2);
+    background: #f4f8fa;
+    padding: 10px;
+    border-radius: 10px;
 }
 
 .timeline-item strong {
-    color: #11352f;
+    color: #234769;
 }
 
 .split-two {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 12px;
+    gap: 14px;
+    margin-top: 14px;
 }
 
 .faq-item {
     border-top: 1px solid var(--line);
-    padding-top: 10px;
-    margin-top: 10px;
+    padding-top: 12px;
+    margin-top: 12px;
 }
 
 .faq-item:first-child {
@@ -327,14 +472,16 @@ custom_css = """
 
 .faq-item h4 {
     margin: 0 0 4px;
-    color: #163630;
-    font-size: 0.97rem;
+    color: #2e3659;
+    font-size: 0.99rem;
 }
 
 .footer-card {
-    margin-top: 12px;
-    background: #0f1f1d;
-    color: #d9ebe8;
+    margin-top: 14px;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(42, 120, 211, 0.25), transparent 30%),
+        #1d2036;
+    color: #d4e5e1;
 }
 
 .footer-grid {
@@ -346,26 +493,60 @@ custom_css = """
 .footer-card h3,
 .footer-card h4 {
     margin: 0 0 6px;
-    color: #ffffff;
+    color: #f8fffd;
 }
 
 .footer-card p {
     margin: 0;
-    color: #c3d7d3;
+    color: #bdd2cd;
+}
+
+.footer-card a {
+    color: #d7ebe7;
+    text-decoration: none;
+}
+
+.footer-card a:hover {
+    color: #f1f8ff;
 }
 
 .small-note {
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid rgba(217, 235, 232, 0.28);
+    border-top: 1px solid rgba(217, 235, 232, 0.22);
     font-size: 0.85rem;
-    color: #99bab4;
+    color: #90afaa;
+}
+
+.section-title {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    text-transform: uppercase;
+    color: #1f5ea8;
+    background: #e9f2ff;
+    border: 1px solid #cddff7;
+    margin-bottom: 10px;
+}
+
+@keyframes float-in {
+    from {
+        transform: translateY(8px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 @keyframes rise {
     from {
-        transform: translateY(6px);
-        opacity: 0.45;
+        transform: translateY(10px);
+        opacity: 0;
     }
     to {
         transform: translateY(0);
@@ -378,14 +559,25 @@ custom_css = """
         grid-template-columns: 1fr;
     }
 
+    .hero-meta {
+        grid-template-columns: 1fr;
+    }
+
     .info-grid,
     .split-two,
     .footer-grid {
         grid-template-columns: 1fr;
     }
 
+    .nav-wrap {
+        top: 6px;
+    }
+
     .nav-links {
-        display: none;
+        gap: 10px;
+        overflow-x: auto;
+        white-space: nowrap;
+        max-width: 70%;
     }
 
     .hero {
@@ -400,13 +592,13 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                 gr.HTML(
                         """
                         <div class="nav-wrap">
-                            <div class="brand">AI Doctor Studio</div>
+                            <a class="brand" href="#home">AI Doctor Studio</a>
                             <div class="nav-links">
-                                <span>Home</span>
-                                <span>About</span>
-                                <span>How It Works</span>
-                                <span>FAQ</span>
-                                <span class="nav-chip">Try Demo</span>
+                                <a href="#home">Home</a>
+                                <a href="#about">About</a>
+                                <a href="#how-it-works">How It Works</a>
+                                <a href="#faq">FAQ</a>
+                                <a href="#contact" class="nav-chip">Contact</a>
                             </div>
                         </div>
                         """
@@ -414,11 +606,20 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
 
                 gr.HTML(
                         """
-                        <section class="hero">
+                        <section id="home" class="hero">
                             <h1>Talk, Show, and Get Fast Medical Guidance</h1>
                             <p>
                                 Upload a symptom photo, describe how you feel in your own voice, and receive a concise doctor-style response with audio playback.
                             </p>
+                            <div class="hero-actions">
+                                <a class="hero-btn" href="#intake">Start Symptom Check</a>
+                                <a class="hero-btn secondary" href="#about">Learn More</a>
+                            </div>
+                            <div class="hero-meta">
+                                <div class="kpi"><strong>Voice + Vision</strong><span>Dual-input symptom understanding</span></div>
+                                <div class="kpi"><strong>Fast Output</strong><span>Quick transcript and doctor-style reply</span></div>
+                                <div class="kpi"><strong>Audio Response</strong><span>Readable and listenable guidance</span></div>
+                            </div>
                         </section>
                         """
                 )
@@ -427,14 +628,17 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                         """
                         <section class="feature-grid">
                             <article class="feature-card">
+                                <div class="section-title">Core Signal</div>
                                 <h3>Speech Intake</h3>
                                 <p>Natural speech capture with automatic transcription for better symptom context.</p>
                             </article>
                             <article class="feature-card">
+                                <div class="section-title">Visual Triage</div>
                                 <h3>Image Reasoning</h3>
                                 <p>Vision-aware triage to analyze visible signs and support differential thinking.</p>
                             </article>
                             <article class="feature-card">
+                                <div class="section-title">Doctor Output</div>
                                 <h3>Doctor Voice Reply</h3>
                                 <p>Readable and listenable output so responses are easy to consume quickly.</p>
                             </article>
@@ -442,7 +646,7 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                         """
                 )
 
-                with gr.Row(equal_height=True):
+                with gr.Row(equal_height=True, elem_id="intake"):
                         with gr.Column(scale=5, elem_classes=["panel"]):
                                 gr.HTML("<h2>Patient Intake</h2>")
                                 audio_input = gr.Audio(
@@ -477,14 +681,14 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                 gr.HTML(
                         """
                         <section class="info-grid">
-                            <article class="about-card">
+                            <article id="about" class="about-card">
                                 <h2>About Us</h2>
                                 <p>
                                     We are building a practical AI triage companion that helps people explain symptoms with voice and image together.
                                     Our focus is early guidance, clearer communication, and faster next-step decisions for non-emergency situations.
                                 </p>
                             </article>
-                            <article class="timeline-card">
+                            <article id="how-it-works" class="timeline-card">
                                 <h2>How It Works</h2>
                                 <div class="timeline-list">
                                     <div class="timeline-item"><strong>Step 1:</strong> Record your symptoms in your own words.</div>
@@ -502,7 +706,7 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                                     It does not replace in-person diagnosis, emergency care, or prescriptions from licensed clinicians.
                                 </p>
                             </article>
-                            <article class="faq-card">
+                            <article id="faq" class="faq-card">
                                 <h2>FAQ</h2>
                                 <div class="faq-item">
                                     <h4>Can this diagnose me?</h4>
@@ -519,7 +723,7 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                             </article>
                         </section>
 
-                        <footer class="footer-card">
+                        <footer id="contact" class="footer-card">
                             <div class="footer-grid">
                                 <div>
                                     <h3>AI Doctor Studio</h3>
@@ -527,10 +731,10 @@ with gr.Blocks(title="AI Doctor with Vision and Voice") as demo:
                                 </div>
                                 <div>
                                     <h4>Sections</h4>
-                                    <p>Home</p>
-                                    <p>About</p>
-                                    <p>How It Works</p>
-                                    <p>FAQ</p>
+                                    <p><a href="#home">Home</a></p>
+                                    <p><a href="#about">About</a></p>
+                                    <p><a href="#how-it-works">How It Works</a></p>
+                                    <p><a href="#faq">FAQ</a></p>
                                 </div>
                                 <div>
                                     <h4>Contact</h4>
